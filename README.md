@@ -107,3 +107,5 @@ Join the Nx community:
 - [LinkedIn](https://www.linkedin.com/company/nrwl)
 - [YouTube](https://www.youtube.com/@nxdevtools)
 - [Blog](https://nx.dev/blog)
+# ecom-platform
+Ecom platform for leaning front-end /backend knowledge
