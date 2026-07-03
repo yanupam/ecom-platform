@@ -1,0 +1,118 @@
+{
+  "name": "productListing",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "productListing",
+    "sourceRoot": "apps/productListing/src",
+    "targets": {
+      "build": {
+        "executor": "@nx/webpack:webpack",
+        "outputs": [
+          "{options.outputPath}"
+        ],
+        "defaultConfiguration": "production",
+        "options": {
+          "compiler": "babel",
+          "outputPath": "dist/apps/productListing",
+          "index": "apps/productListing/src/index.html",
+          "baseHref": "/",
+          "main": "apps/productListing/src/main.ts",
+          "tsConfig": "apps/productListing/tsconfig.app.json",
+          "assets": [
+            "apps/productListing/src/favicon.ico",
+            "apps/productListing/src/assets"
+          ],
+          "styles": [
+            "apps/productListing/src/styles.scss"
+          ],
+          "scripts": [],
+          "webpackConfig": "apps/productListing/webpack.config.ts"
+        },
+        "configurations": {
+          "development": {
+            "extractLicenses": false,
+            "optimization": false,
+            "sourceMap": true,
+            "vendorChunk": true
+          },
+          "production": {
+            "fileReplacements": [
+              {
+                "replace": "apps/productListing/src/environments/environment.ts",
+                "with": "apps/productListing/src/environments/environment.prod.ts"
+              }
+            ],
+            "optimization": true,
+            "outputHashing": "all",
+            "sourceMap": false,
+            "namedChunks": false,
+            "extractLicenses": true,
+            "vendorChunk": false
+          }
+        },
+        "dependsOn": [
+          "^build",
+          "typecheck"
+        ]
+      },
+      "serve": {
+        "executor": "@nx/react:module-federation-dev-server",
+        "defaultConfiguration": "development",
+        "options": {
+          "buildTarget": "productListing:build",
+          "hmr": true,
+          "port": 4202
+        },
+        "configurations": {
+          "development": {
+            "buildTarget": "productListing:build:development"
+          },
+          "production": {
+            "buildTarget": "productListing:build:production",
+            "hmr": false
+          }
+        },
+        "dependsOn": [
+          "typecheck"
+        ]
+      },
+      "lint": {
+        "executor": "@nx/eslint:lint"
+      },
+      "serve-static": {
+        "executor": "@nx/react:module-federation-static-server",
+        "defaultConfiguration": "production",
+        "options": {
+          "serveTarget": "productListing:serve"
+        },
+        "configurations": {
+          "development": {
+            "serveTarget": "productListing:serve:development"
+          },
+          "production": {
+            "serveTarget": "productListing:serve:production"
+          }
+        }
+      },
+      "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/productListing/jest.config.cts"
+        }
+      }
+    }
+  },
+  "exports": {
+    "./Module": {
+      "@org/source": "./src/remote-entry.ts",
+      "types": "./src/remote-entry.ts",
+      "import": "./src/remote-entry.ts",
+      "default": "./src/remote-entry.ts"
+    }
+  },
+  "types": "./src/remote-entry.ts"
+}
