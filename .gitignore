@@ -38,14 +38,18 @@ testem.log
 .DS_Store
 Thumbs.db
 
-.nx/cache
-.nx/workspace-data
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
-
-.claude/worktrees
-.claude/settings.local.json
-.nx/polygraph
-.nx/self-healing
-.nx/migrate-runs
+# Nx cache/state
+.nx/
 test-output
+
+# AI assistant configs (local only, not needed on GitHub)
+.claude/
+.cursor/
+.agents/
+.codex/
+.gemini/
+.opencode/
+.github/agents/
+.github/prompts/
+.github/skills/
+.github/instructions/
