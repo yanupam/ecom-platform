@@ -7,7 +7,7 @@ Enterprise-style e-commerce platform: Nx monorepo, microfrontends via Webpack Mo
 ```
 ecom-platform/
 ├── apps/                      # Deployable frontend applications
-│   ├── shell/                 # Host/container app (port 4200) — owns routing, loads remotes
+│   ├── shell/                 # Host/container app (port 3000) — owns routing, loads remotes
 │   └── productListing/        # Remote microfrontend (port 4202), exposes ./Module
 ├── libs/                      # Shared, importable libraries (never deployed alone)
 │   └── shared/

@@ -12,7 +12,7 @@ web optimizations, Node.js (revision), Spring Boot (learning from scratch).
 - Backend (planned): Node.js service + Spring Boot service (polyglot microservices)
 
 ## Structure (restructured 2026-07-03 — enterprise layout, see docs/architecture.md)
-- apps/shell → MF host (port 4200); apps/productListing → first remote (port 4202) — connected & building
+- apps/shell → MF host (port 3000); apps/productListing → first remote (port 4202) — connected & building
 - No e2e apps yet — Nx boilerplate suites removed 2026-07-03 (YAGNI); regenerate with
   @nx/playwright:configuration when real e2e tests are needed (Playwright deps still installed)
 - libs/shared/{ui,data-access,models,utils} → @org/shared-* workspace libs

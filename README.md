@@ -8,7 +8,7 @@ See [docs/architecture.md](docs/architecture.md) for the full architecture.
 
 ```
 apps/                  # Deployable frontend apps
-  shell/               # MF host (port 4200)
+  shell/               # MF host (port 3000)
   productListing/      # MF remote (port 4202)
 libs/shared/           # Shared libraries
   ui/                  # @org/shared-ui — reusable React components
@@ -23,7 +23,7 @@ docs/                  # Architecture docs
 
 ```sh
 npm install
-npx nx serve shell        # host + remotes at http://localhost:4200
+npx nx serve shell        # host + remotes at http://localhost:3000
 ```
 
 ## Common tasks
